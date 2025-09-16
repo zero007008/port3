@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yoko — Neon Cyberpunk Traveler Portfolio</title>
+  
+  <!--
+  Offline-first single-file portfolio.
+  - All icons are inline SVG.
+  - All CSS and JS are internal.
+  - No external fonts or libraries.
+-->
+  
+  <style>
+    /* -------------------------
+     Variables & Base Reset
+     ------------------------- */
+    :root {
+      --bg-1: #050510;
+      --bg-2: #0a0a1a;
+      --neon-blue: #00eeff;
+      --neon-magenta: #ff00ff;
+      --neon-green: #39ff14;
+      --glass: rgba(255, 255, 255, 0.03);
+      --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      --max-width: 1000px;
+    }
+    
+    * {
+      box-sizing: border-box
+    }
+    
+    html,
+    body {
+      height: 100%
+    }
+    
+    body {
+      margin: 0;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0, 238, 255, 0.04), transparent),
+        radial-gradient(1000px 500px at 90% 90%, rgba(255, 0, 255, 0.03), transparent),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      color: #e6f7ff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+    
+    /* -------------------------
+     Utility & Layout
+     ------------------------- */
+    .wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 28px
+    }
+    
+    header.fixed-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(10, 10, 20, 0.45), rgba(0, 0, 0, 0.15));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    a{
+      text-decoration: none;
+      
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+    
+    .brand .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-magenta));
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 238, 255, 0.12) inset;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #001;
+      font-family: "Courier New", monospace;
+      letter-spacing: 1px;
+    }
+    
+    .brand span {
+      font-weight: 600;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      color: var(--neon-blue)
+    }
+    
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      align-items: center
+    }
+    
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all .18s ease
+    }
+    
+    nav a:hover {
+      box-shadow: 0 0 18px rgba(0, 238, 255, 0.12);
+      transform: translateY(-2px)
+    }
+    
+    .cta-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+      color: #001;
+      font-weight: 700
+    }
+    
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer
+    }
+    
+    .hamburger svg {
+      width: 22px;
+      height: 22px
+    }
+    
+    /* nav mobile drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 68px;
+      right: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      z-index: 999
+    }
+    
+    /* -------------------------
+     Hero Section
+     ------------------------- */
+    main {
+      padding-top: 84px
+    }
+    
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: center;
+      padding: 48px 0;
+    }
+    
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.06));
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      margin: 0 0 8px;
+      font-family: "Courier New", monospace
+    }
+    
+    .hero p {
+      margin: 0 0 18px;
+      opacity: 0.95
+    }
+    
+    .hero .cta {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+    
+    /* glowing halo behind hero */
+    .halo {
+      position: absolute;
+      right: -80px;
+      top: -60px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(0, 238, 255, 0.08), transparent 30%),
+        radial-gradient(circle at 70% 70%, rgba(255, 0, 255, 0.06), transparent 30%);
+      filter: blur(30px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    
+    /* small profile card */
+    .profile-preview {
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+      text-align: center
+    }
+    
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 20px;
+      margin: 0 auto 10px;
+      display: block;
+      background: linear-gradient(135deg, var(--neon-magenta), var(--neon-blue));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 0, 255, 0.06) inset;
+    }
+    
+    .avatar small {
+      display: block;
+      font-size: 12px;
+      color: #000;
+      padding-top: 8px;
+      opacity: 0.85
+    }
+    
+    /* -------------------------
+     Sections
+     ------------------------- */
+    section {
+      margin: 36px 0
+    }
+    
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.05));
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: var(--card-shadow)
+    }
+    
+    h2.section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      margin: 0 0 12px
+    }
+    
+    .muted {
+      color: rgba(230, 247, 255, 0.72);
+      font-size: 0.98rem
+    }
+    
+    /* -------------------------
+     Skills: radar chart + legend
+     ------------------------- */
+    .skills-grid {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+    
+    .radar-wrap {
+      flex: 1;
+      min-width: 260px;
+      max-width: 520px;
+      position: relative
+    }
+    
+    .radar-svg {
+      width: 100%;
+      height: auto;
+      display: block
+    }
+    
+    .skill-list {
+      min-width: 200px
+    }
+    
+    /* radar animation pulses */
+    @keyframes pulseGlow {
+      0% {
+        filter: drop-shadow(0 0 10px rgba(0, 238, 255, 0.06))
+      }
+      
+      50% {
+        filter: drop-shadow(0 0 20px rgba(0, 238, 255, 0.12))
+      }
+      
+      100% {
+        filter: drop-shadow(0 0 10px rgba(0, 238, 255, 0.06))
+      }
+    }
+    
+    .radar-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      animation: pulseGlow 4s ease-in-out infinite
+    }
+    
+    /* -------------------------
+     Projects gallery
+     ------------------------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px
+    }
+    
+    .project-tile {
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.02)
+    }
+    
+    .project-tile h3 {
+      margin: 0 0 6px;
+      font-size: 16px
+    }
+    
+    .project-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px
+    }
+    
+    .btn {
+      padding: 8px 12px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-magenta));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer
+    }
+    
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000
+    }
+    
+    .lightbox.show {
+      display: flex
+    }
+    
+    .lightbox .panel {
+      background: linear-gradient(180deg, rgba(8, 176, 255, 0.78), rgba(0, 0, 0, 0.06));
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 860px;
+      width: 92%;
+    }
+    
+    /* -------------------------
+     Timeline / learning journey
+     ------------------------- */
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      border-left: 2px dashed rgba(255, 255, 255, 0.04)
+    }
+    
+    .timeline .item {
+      position: relative;
+      margin: 12px 0;
+      padding-left: 12px
+    }
+    
+    .timeline .item::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-magenta));
+      box-shadow: 0 0 12px rgba(0, 238, 255, 0.10)
+    }
+    
+    /* -------------------------
+     Contact form
+     ------------------------- */
+    form {
+      display: grid;
+      gap: 10px
+    }
+    
+    input,
+    textarea,
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: transparent;
+      color: inherit
+    }
+    
+    button.primary {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-magenta));
+      border: none;
+      color: #001;
+      font-weight: 700;
+      cursor: pointer
+    }
+    
+    /* small screens */
+    @media (max-width:880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      
+      nav ul {
+        display: none;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+      
+      .mobile-drawer {
+        display: none;
+      }
+      
+      .wrap {
+        padding: 18px;
+      }
+    }
+    
+    /* subtle floating shapes animation (background) */
+    .float-shape {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0.06;
+      mix-blend-mode: screen;
+      animation: floaty 12s infinite ease-in-out;
+    }
+    
+    @keyframes floaty {
+      0% {
+        transform: translateY(0) rotate(0deg)
+      }
+      
+      50% {
+        transform: translateY(-36px) rotate(45deg)
+      }
+      
+      100% {
+        transform: translateY(0) rotate(0deg)
+      }
+    }
+    
+    /* small helper */
+    .muted-cta {
+      font-size: 0.9rem;
+      color: rgba(230, 247, 255, 0.7)
+    }
+  </style>
+</head>
+
+<body>
+  
+  <!-- floating background shapes (decor) -->
+  <div class="float-shape" style="width:260px;height:260px;left:8%;top:12%;background:linear-gradient(135deg,var(--neon-blue),transparent)"></div>
+  <div class="float-shape" style="width:140px;height:140px;right:6%;bottom:18%;background:linear-gradient(135deg,var(--neon-magenta),transparent);animation-duration:16s"></div>
+  
+  <!-- Fixed Navbar -->
+  <header class="fixed-nav" role="banner">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="logo">YK</div>
+        <span>YOKO — dev × traveler</span>
+      </div>
+      
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact" class="cta-btn">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <!-- mobile hamburger -->
+      <div class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-drawer" title="Menu">
+        <!-- simple hamburger icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      
+      <!-- small mobile menu (will be toggled) -->
+      <div class="mobile-drawer" id="mobile-drawer" role="menu" aria-hidden="true">
+        <a href="#home" style="display:block;padding:8px 6px">Home</a>
+        <a href="#about" style="display:block;padding:8px 6px">About</a>
+        <a href="#skills" style="display:block;padding:8px 6px">Skills</a>
+        <a href="#projects" style="display:block;padding:8px 6px">Projects</a>
+        <a href="#journey" style="display:block;padding:8px 6px">Journey</a>
+        <a href="#contact" style="display:block;padding:8px 6px">Contact</a>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <div class="wrap">
+      
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-card">
+          <div class="halo" aria-hidden="true"></div>
+          <h1>Yoko — Neon Cyberpunk Traveler</h1>
+          <p class="muted">Beginner web developer. Building interactive vanilla JavaScript apps, travel-themed UI, and playful neon experiences. Learning AI & app packaging on an Android phone.</p>
+          
+          <div class="cta">
+            <button class="cta-btn" id="view-projects">Explore Projects</button>
+            <button class="btn" id="download-guide" title="Download offline package (manually add files)">Download ZIP</button>
+          </div>
+          
+          <div style="margin-top:18px" class="muted-cta">Featured: Multi-section Quiz App · Login system demo · Offline-first portfolio</div>
+        </div>
+        
+        <aside class="profile-preview">
+          <div class="avatar" aria-hidden="true"></div>
+          <div style="font-weight:700">Yoko</div>
+          <div style="font-size:13px;color:rgba(230,247,255,0.82)">Android-first developer • Sketchware user • Learner of AI</div>
+        </aside>
+      </section>
+      
+      <!-- ABOUT -->
+      <section id="about" class="card">
+        <h2 class="section-title">About Me</h2>
+        <p class="muted">Hi — I'm Yoko. I build small, focused web apps using only HTML, CSS, and JavaScript. I prefer working offline on my phone. My recent projects include a multi-section quiz web app, a JS-object-based login system, and experimenting with packaging web apps into APKs using Sketchware.</p>
+        <p class="muted" style="margin-top:10px">I love travel visuals, neon aesthetics, and small interactive micro-UIs that teach and delight users.</p>
+      </section>
+      
+      <!-- SKILLS -->
+      <section id="skills" class="card">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <!-- radar chart -->
+          <div class="radar-wrap card" aria-hidden="false">
+            <!-- Inline SVG radar. JS will update polygon points to animate changes -->
+            <svg viewBox="0 0 300 300" class="radar-svg" id="radarSVG" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Skill radar chart">
+              <!-- grid background rings -->
+              <defs>
+                <radialGradient id="g1">
+                  <stop offset="0%" stop-color="rgba(0,238,255,0.06)"></stop>
+                  <stop offset="100%" stop-color="transparent"></stop>
+                </radialGradient>
+              </defs>
+              
+              <g transform="translate(150,150)">
+                <!-- 5 rings -->
+                <g id="rings">
+                  <circle cx="0" cy="0" r="120" fill="none" stroke="rgba(255,255,255,0.03)" />
+                  <circle cx="0" cy="0" r="90" fill="none" stroke="rgba(255,255,255,0.02)" />
+                  <circle cx="0" cy="0" r="60" fill="none" stroke="rgba(255,255,255,0.015)" />
+                  <circle cx="0" cy="0" r="30" fill="none" stroke="rgba(255,255,255,0.01)" />
+                </g>
+                
+                <!-- axes -->
+                <g id="axes"></g>
+                
+                <!-- dynamic polygon region (skill area) -->
+                <polygon id="skillArea" points="" style="fill:rgba(0,238,255,0.08);stroke:rgba(0,238,255,0.6);stroke-width:2;filter:drop-shadow(0 6px 18px rgba(0,238,255,0.06));transition:all 0.6s ease"></polygon>
+                
+                <!-- points (for hover/touch) -->
+                <g id="skillPoints"></g>
+                
+                <!-- labels are placed via JS -->
+                <g id="labels" font-family="Arial" font-size="12" fill="#e6f7ff" opacity="0.95"></g>
+              </g>
+            </svg>
+            
+            <div class="radar-overlay" style="pointer-events:none"></div>
+            <div style="margin-top:12px;font-size:13px">Interactive: drag slider to adjust skill values.</div>
+            
+            <!-- sliders to change the skills (mobile friendly) -->
+            <div id="skillControls" style="margin-top:10px;display:grid;gap:8px"></div>
+          </div>
+          
+          <!-- legend & list -->
+          <div class="skill-list">
+            <h3 style="margin-top:0">Skill legend</h3>
+            <p class="muted">This radar shows core focus areas. Adjust sliders to animate the chart and practice DOM/JS animation.</p>
+            <ul style="margin-top:10px">
+              <li>HTML & CSS — structure & styling</li>
+              <li>JavaScript — DOM, events, storage</li>
+              <li>UI Design — neon effects & animations</li>
+              <li>Packaging — Sketchware & APK basics</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      
+      <!-- PROJECTS -->
+      <section id="projects" class="card">
+        <h2 class="section-title">Projects</h2>
+        <p class="muted">Small projects you can explore directly on your phone.</p>
+        
+        <div style="margin-top:12px" class="projects-grid" id="projectsGrid">
+          <!-- each tile created by JS for clarity -->
+        </div>
+      </section>
+      
+      <!-- LIGHTBOX -->
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="panel" role="dialog" aria-modal="true" id="lightboxPanel">
+          <button class="btn" id="closeLightbox" style="float:right">Close</button>
+          <div id="lightboxContent">Loading…</div>
+        </div>
+      </div>
+      
+      <!-- JOURNEY -->
+      <section id="journey" class="card">
+        <h2 class="section-title">Learning Journey</h2>
+        <div class="timeline">
+          <div class="item"><strong>2025-06</strong> — Started building quiz app; learned timers and state</div>
+          <div class="item"><strong>2025-07</strong> — Built login system with JS object storage</div>
+          <div class="item"><strong>2025-08</strong> — Practiced packaging with Sketchware</div>
+          <div class="item"><strong>Next</strong> — Explore AI model demos & reusable UI components</div>
+        </div>
+      </section>
+      
+      <!-- CONTACT -->
+      <section id="contact" class="card">
+        <h2 class="section-title">Contact</h2>
+        <p class="muted">Send a quick message. Submissions are stored in a JavaScript object (offline).</p>
+        
+        <form id="contactForm" onsubmit="return false">
+          <input type="text" id="name" placeholder="Your name" required />
+          <input type="email" id="email" placeholder="Email (optional)" />
+          <input type="text" id="subject" placeholder="Subject" />
+          <textarea id="message" placeholder="Write your message..." rows="4"></textarea>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="primary" id="submitContact">Send message</button>
+            <div id="contactFeedback" class="muted" aria-live="polite"></div>
+          </div>
+        </form>
+        
+        <div style="margin-top:12px" class="muted">Stored submissions (in-memory): <code id="submissionCount">0</code></div>
+      </section>
+      
+    </div>
+  </main>
+  
+  <!-- Inline JavaScript (well-commented) -->
+  <script>
+    /* ============================
+   App: Yoko Offline Portfolio
+   All logic is vanilla JS and stores data
+   locally in-memory (optionally uses localStorage).
+   ============================ */
+    
+    (() => {
+      /* --------------------------
+         Simple helpers & initial state
+         -------------------------- */
+      const el = (sel) => document.querySelector(sel);
+      const els = (sel) => Array.from(document.querySelectorAll(sel));
+      
+      // Contact storage: all submissions stored here as array of objects.
+      // Each submission: {id, name, email, subject, message, date}
+      const contactSubmissions = [];
+      
+      // Example projects to show in the gallery (replace with your own).
+      const projects = [
+      {
+        id: 'p1',
+        title: 'Multi-section Quiz App',
+        short: 'Timed quizzes, animated blocks, results summary.',
+        details: 'A multi-section quiz web app with timers, animated question blocks, and result calculation. Built with HTML/CSS/JS.',
+        code: 'Vanilla JS; uses a local object to store user answers.'
+      },
+      {
+        id: 'p2',
+        title: 'Login System (JS Object)',
+        short: 'Login form storing users in a JS object for demo purposes.',
+        details: 'A small demo showing registration and login using a JavaScript object as storage (in-memory). Good for practicing state handling.',
+        code: 'No backend; purely client-side.'
+      },
+      {
+        id: 'p3',
+        title: 'Offline Portfolio (this page)',
+        short: 'Single-file portfolio designed for offline use.',
+        details: 'This exact portfolio page — offline-first, responsive, and made for mobile (Android).',
+        code: 'HTML + CSS + JavaScript contained in one file.'
+      }];
+      
+      
+      /* --------------------------
+         NAV: mobile hamburger toggle
+         -------------------------- */
+      const hamburger = el('#hamburger');
+      const mobileDrawer = el('#mobile-drawer');
+      hamburger.addEventListener('click', () => {
+        const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', String(!expanded));
+        mobileDrawer.setAttribute('aria-hidden', String(expanded));
+        // simple animation: toggle visibility by changing transform or display
+        mobileDrawer.style.display = expanded ? 'none' : 'block';
+      });
+      
+      // Smooth scroll for top nav links (works offline)
+      document.addEventListener('click', (e) => {
+        if (e.target.matches('a[href^="#"]')) {
+          const href = e.target.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const dest = document.querySelector(href);
+            if (dest) {
+              e.preventDefault();
+              dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // close mobile drawer if open
+              if (mobileDrawer && mobileDrawer.style.display === 'block') {
+                mobileDrawer.style.display = 'none';
+                hamburger.setAttribute('aria-expanded', 'false');
+                mobileDrawer.setAttribute('aria-hidden', 'true');
+              }
+            }
+          }
+        }
+      });
+      
+      /* --------------------------
+         PROJECTS GRID: render tiles & lightbox
+         -------------------------- */
+      const projectsGrid = el('#projectsGrid');
+      const lightbox = el('#lightbox');
+      const lightboxContent = el('#lightboxContent');
+      const closeLightbox = el('#closeLightbox');
+      
+      function renderProjects() {
+        projectsGrid.innerHTML = '';
+        projects.forEach(p => {
+          const tile = document.createElement('div');
+          tile.className = 'project-tile';
+          tile.innerHTML = `
+        <h3>${escapeHTML(p.title)}</h3>
+        <p style="margin:0;font-size:13px">${escapeHTML(p.short)}</p>
+        <div class="project-actions">
+          <button class="btn" data-id="${p.id}" data-action="view">View</button>
+          <button class="btn" data-id="${p.id}" data-action="code">Code</button>
+        </div>
+      `;
+          projectsGrid.appendChild(tile);
+        });
+      }
+      
+      // clicking project buttons
+      projectsGrid.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const proj = projects.find(x => x.id === id);
+        if (!proj) return;
+        
+        if (action === 'view') {
+          showLightbox(`<h3>${escapeHTML(proj.title)}</h3><p>${escapeHTML(proj.details)}</p>`);
+        } else if (action === 'code') {
+          showLightbox(`<h3>${escapeHTML(proj.title)} — Code notes</h3><pre style="white-space:pre-wrap">${escapeHTML(proj.code)}</pre>`);
+        }
+      });
+      
+      function showLightbox(html) {
+        lightboxContent.innerHTML = html;
+        lightbox.classList.add('show');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+      closeLightbox.addEventListener('click', () => {
+        lightbox.classList.remove('show');
+        lightbox.setAttribute('aria-hidden', 'true');
+      });
+      // click outside panel to close
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.remove('show');
+          lightbox.setAttribute('aria-hidden', 'true');
+        }
+      });
+      
+      renderProjects();
+      
+      
+      /* --------------------------
+         CONTACT FORM: store submissions in a JS object
+         - Submissions are pushed to contactSubmissions array.
+         - Optionally persist to localStorage (uncomment to enable).
+         -------------------------- */
+      const contactForm = el('#contactForm');
+      const submitContact = el('#submitContact');
+      const contactFeedback = el('#contactFeedback');
+      const submissionCount = el('#submissionCount');
+      
+      submitContact.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const name = (el('#name').value || '').trim();
+        const email = (el('#email').value || '').trim();
+        const subject = (el('#subject').value || '').trim();
+        const message = (el('#message').value || '').trim();
+        
+        if (!name && !message) {
+          contactFeedback.textContent = 'Please provide at least your name or a message.';
+          return;
+        }
+        
+        const id = 's' + Date.now();
+        const entry = { id, name, email, subject, message, date: new Date().toISOString() };
+        contactSubmissions.push(entry);
+        
+        // If you'd like to persist across reloads, uncomment this localStorage line:
+         localStorage.setItem('yoko_contacts', JSON.stringify(contactSubmissions));
+        
+        contactFeedback.textContent = 'Message stored locally — thank you!';
+        submissionCount.textContent = contactSubmissions.length;
+        
+        // clear form fields gently
+        el('#name').value = '';
+        el('#email').value = '';
+        el('#subject').value = '';
+        el('#message').value = '';
+        
+        // for debugging on device: console.log the stored object (visible if using remote debugger)
+        console.log('Contact saved:', entry);
+      });
+      
+     //  If using localStorage persistence: load at start (optional)
+     //  (commented out for pure in-memory behavior)
+   //    (function loadSaved(){
+      //  const saved = localStorage.getItem('yoko_contacts');
+       // if (saved) {
+         // try{ const arr = JSON.parse(saved); contactSubmissions.push(...arr); submissionCount.textContent = contactSubmissions.length; } catch(e){}
+      //   }
+    //   })();
+      
+      
+      
+      /* --------------------------
+         RADAR: dynamic skill radar chart (SVG + JS)
+         - The radar is drawn in an SVG at center (150,150).
+         - JS calculates polygon points based on skill values (0..100).
+         - There are sliders to change skill values; polygon animates between values.
+         -------------------------- */
+      
+      const radarSVG = el('#radarSVG');
+      const labelsGroup = el('#labels');
+      const axesGroup = el('#axes');
+      const skillArea = el('#skillArea');
+      const skillPoints = el('#skillPoints');
+      const skillControls = el('#skillControls');
+      
+      // initial skill values (0-100)
+      const skills = [
+        { key: 'html', label: 'HTML/CSS', value: 85 },
+        { key: 'js', label: 'JavaScript', value: 72 },
+        { key: 'ui', label: 'UI Design', value: 68 },
+        { key: 'pack', label: 'Packaging', value: 60 },
+        { key: 'ai', label: 'AI basics', value: 46 }
+      ];
+      
+      // draw axes and labels (static)
+      function buildRadarBase() {
+        axesGroup.innerHTML = '';
+        labelsGroup.innerHTML = '';
+        const cx = 0,
+          cy = 0,
+          maxR = 120,
+          step = (2 * Math.PI) / skills.length;
+        skills.forEach((s, i) => {
+          const angle = -Math.PI / 2 + i * step; // start at top
+          const x = Math.cos(angle) * maxR;
+          const y = Math.sin(angle) * maxR;
+          // axis line
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', cx);
+          line.setAttribute('y1', cy);
+          line.setAttribute('x2', x);
+          line.setAttribute('y2', y);
+          line.setAttribute('stroke', 'rgba(255,255,255,0.02)');
+          axesGroup.appendChild(line);
+          // label
+          const lx = Math.cos(angle) * (maxR + 18);
+          const ly = Math.sin(angle) * (maxR + 18);
+          const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          t.setAttribute('x', String(lx));
+          t.setAttribute('y', String(ly + 4));
+          t.setAttribute('text-anchor', 'middle');
+          t.textContent = s.label;
+          labelsGroup.appendChild(t);
+        });
+      }
+      
+      // compute points from skill values array
+      function computePoints(values) {
+        // values: array of numbers 0..100
+        const maxR = 120;
+        const cx = 0,
+          cy = 0;
+        const step = (2 * Math.PI) / values.length;
+        return values.map((v, i) => {
+          const angle = -Math.PI / 2 + i * step;
+          const r = (v / 100) * maxR;
+          const x = Math.cos(angle) * r;
+          const y = Math.sin(angle) * r;
+          return { x, y };
+        });
+      }
+      
+      // convert points to "x,y x,y ..." string for polygon
+      function ptsToString(pts) {
+        return pts.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+      }
+      
+      // render skill area & points
+      function renderSkillArea() {
+        const values = skills.map(s => s.value);
+        const pts = computePoints(values);
+        skillArea.setAttribute('points', ptsToString(pts));
+        // clear points group and re-add clickable circles
+        skillPoints.innerHTML = '';
+        pts.forEach((p, idx) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', String(p.x));
+          c.setAttribute('cy', String(p.y));
+          c.setAttribute('r', '6');
+          c.setAttribute('fill', 'rgba(0,238,255,0.9)');
+          c.setAttribute('data-idx', String(idx));
+          c.style.cursor = 'pointer';
+          skillPoints.appendChild(c);
+        });
+      }
+      
+      // create slider controls to change skill values (mobile-friendly)
+      function buildSkillControls() {
+        skillControls.innerHTML = '';
+        skills.forEach((s, idx) => {
+          const wrapper = document.createElement('div');
+          wrapper.style.display = 'flex';
+          wrapper.style.alignItems = 'center';
+          wrapper.style.gap = '8px';
+          
+          const label = document.createElement('div');
+          label.style.width = '86px';
+          label.textContent = s.label;
+          
+          const input = document.createElement('input');
+          input.type = 'range';
+          input.min = 0;
+          input.max = 100;
+          input.value = s.value;
+          input.dataset.idx = idx;
+          input.style.flex = '1';
+          
+          const val = document.createElement('div');
+          val.style.width = '36px';
+          val.style.textAlign = 'right';
+          val.textContent = s.value;
+          
+          // adjust updates
+          input.addEventListener('input', (e) => {
+            const i = Number(e.target.dataset.idx);
+            const v = Number(e.target.value);
+            skills[i].value = v;
+            val.textContent = v;
+            // animate update - polygon points will transition via SVG attribute change + CSS transition
+            renderSkillArea();
+          });
+          
+          wrapper.appendChild(label);
+          wrapper.appendChild(input);
+          wrapper.appendChild(val);
+          skillControls.appendChild(wrapper);
+        });
+      }
+      
+      buildRadarBase();
+      buildSkillControls();
+      renderSkillArea();
+      
+      
+      /* --------------------------
+         small helper: escape HTML for injection
+         -------------------------- */
+      function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, function(m) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]; });
+      }
+      
+      /* --------------------------
+         UI: wire hero buttons
+         -------------------------- */
+      el('#view-projects').addEventListener('click', () => {
+        document.querySelector('#projects').scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      // "Download ZIP" does not create a zip (offline environment).
+      el('#download-guide').addEventListener('click', () => {
+        // Display an informative note (offline-friendly instructions)
+        showLightbox(`<h3>Offline packaging</h3><p>To make this portfolio available offline on your phone, save this HTML file and any local images into the same folder. You can open the HTML in your mobile browser or load it into Sketchware's WebView to wrap as an APK.</p>`);
+      });
+      
+      /* --------------------------
+         Accessibility: keyboard close
+         -------------------------- */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('show')) {
+            lightbox.classList.remove('show');
+            lightbox.setAttribute('aria-hidden', 'true');
+          }
+        }
+      });
+      
+      /* END APP IIFE */
+    })();
+  </script>
+  
+</body>
+
+</html>
